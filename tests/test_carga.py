@@ -109,3 +109,25 @@ def test_cargar_yaml_y_json(tmp_path):
     roto.write_text("items: [", encoding="utf-8")
     with pytest.raises(DatosInvalidos, match="no se pudo leer"):
         cargar(roto)
+
+
+def test_punto_de_miles_en_yaml(tmp_path):
+    archivo = tmp_path / "c.yaml"
+    archivo.write_text(
+        "numero: 1\nemisor: {nombre: E}\ncliente: {nombre: C}\nvalor_uf: 39727.42\n"
+        "items:\n"
+        "  - {descripcion: A, cantidad: 1.5, precio: 28.000}\n"
+        "  - {descripcion: B, precio: 1.200.000}\n"
+        "  - {descripcion: C, precio: 18,5}\n",
+        encoding="utf-8",
+    )
+    cot = cargar(archivo)
+    assert [i.precio_unitario for i in cot.items] == [D(28000), D(1200000), D("18.5")]
+    assert cot.items[0].cantidad == D("1.5")
+    assert cot.valor_uf == D("39727.42")
+
+
+def test_json_decimales_exactos(tmp_path):
+    archivo = tmp_path / "c.json"
+    archivo.write_text(json.dumps({**BASE, "valor_uf": 39727.42}), encoding="utf-8")
+    assert cargar(archivo).valor_uf == D("39727.42")
