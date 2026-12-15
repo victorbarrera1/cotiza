@@ -1,0 +1,57 @@
+# Cotización de ejemplo. Genera el PDF con:  cotiza pdf ejemplos/cotizacion.yaml
+tipo: cotizacion          # cotizacion, presupuesto o nota_cobro
+numero: "2026-042"
+fecha: 2026-12-15
+moneda: CLP               # CLP o UF
+validez_dias: 15
+
+emisor:
+  nombre: Estudio Web Altiro SpA
+  rut: 11.111.111-1  # RUT de ejemplo
+  giro: Desarrollo de software y servicios informáticos
+  direccion: Av. Ejército 441
+  comuna: Santiago
+  email: contacto@ejemplo.cl
+  telefono: +56 9 1234 5678
+  web: ejemplo.cl
+
+cliente:
+  nombre: Farmacia Los Aromos Ltda.
+  rut: 22.222.222-2
+  giro: Venta al por menor de productos farmacéuticos
+  direccion: Calle Prat 1020
+  comuna: Antofagasta
+  contacto: María José Rojas
+  email: compras@losaromos.cl
+
+items:
+  - descripcion: Sitio web con catálogo de productos y stock sincronizado
+    cantidad: 1
+    unidad: proyecto
+    precio: 1.200.000
+  - descripcion: Integración con el sistema de inventario (API)
+    cantidad: 16
+    unidad: horas
+    precio: 28.000
+    descuento_pct: 10
+  - descripcion: Capacitación al equipo de la farmacia
+    cantidad: 2
+    unidad: sesiones
+    precio: 45.000
+  - descripcion: Dominio .cl por un año (pago a NIC Chile, sin IVA)
+    cantidad: 1
+    unidad: año
+    precio: 10.950
+    exento: true
+
+condiciones:
+  - "Forma de pago: 50% al aceptar y 50% contra entrega."
+  - "Plazo de entrega: 4 semanas desde la aceptación."
+  - "Precios en pesos chilenos. El IVA se detalla aparte."
+
+notas: |
+  Incluye 3 meses de soporte sin costo después de la entrega.
+  Para aceptar, responde este correo indicando el número de la cotización.
+
+estilo:
+  color: "#1F4E79"
