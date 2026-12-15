@@ -34,6 +34,21 @@ _CAMPOS_RAIZ = {
 }  # fmt: skip
 
 
+class _CargadorYAML(yaml.SafeLoader):
+    """YAML seguro que deja los decimales como texto.
+
+    Así ``precio: 28.000`` se lee como veintiocho mil (punto de miles, como se escribe
+    en Chile) y no como ``28.0``.
+    """
+
+
+def _decimal_como_texto(cargador: yaml.SafeLoader, nodo: yaml.ScalarNode) -> str:
+    return cargador.construct_scalar(nodo)
+
+
+_CargadorYAML.add_constructor("tag:yaml.org,2002:float", _decimal_como_texto)
+
+
 class DatosInvalidos(ValueError):
     """Uno o más datos de la cotización no son válidos. ``errores`` los lista todos."""
 
@@ -265,9 +280,9 @@ def cargar(ruta: str | Path, resolver_uf: ResolverUF | None = None) -> Cotizacio
     texto = ruta.read_text(encoding="utf-8")
     try:
         if ruta.suffix.lower() == ".json":
-            datos = json.loads(texto)
+            datos = json.loads(texto, parse_float=Decimal)
         else:
-            datos = yaml.safe_load(texto)
+            datos = yaml.load(texto, Loader=_CargadorYAML)  # noqa: S506 - deriva de SafeLoader
     except (json.JSONDecodeError, yaml.YAMLError) as e:
         raise DatosInvalidos([f"{ruta.name}: no se pudo leer ({e.__class__.__name__}): {e}"]) from e
     return desde_dict(datos, base=ruta.parent, resolver_uf=resolver_uf)
