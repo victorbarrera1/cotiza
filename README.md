@@ -135,7 +135,7 @@ from cotiza.carga import cargar
 from cotiza.pdf import guardar_pdf
 
 cot = cargar("cotizacion.yaml")
-print(cot.totales().total)          # Decimal('2025858')
+print(cot.totales().total)          # 2025858 con ejemplos/cotizacion.yaml
 guardar_pdf(cot, "cotizacion.pdf")
 ```
 
