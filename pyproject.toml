@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cotiza"
+version = "0.1.0"
+description = "Cotizaciones y notas de cobro chilenas en PDF desde YAML o JSON: RUT, IVA 19%, pesos o UF y monto en palabras."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Víctor Barrera" }]
+keywords = ["chile", "cotizacion", "presupuesto", "pdf", "rut", "iva", "uf", "pymes", "cli"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Natural Language :: Spanish",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = [
+    "fpdf2>=2.7.8",
+    "PyYAML>=6",
+]
+
+[project.scripts]
+cotiza = "cotiza.cli:main"
+
+[project.urls]
+Repository = "https://github.com/victorbarrera1/cotiza"
+Issues = "https://github.com/victorbarrera1/cotiza/issues"
+
+[dependency-groups]
+dev = ["pytest>=8", "pypdf>=4", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cotiza"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
