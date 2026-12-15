@@ -1,0 +1,32 @@
+# Cotización en UF con su equivalente en pesos.
+# Con «valor_uf: auto» usa:  cotiza pdf ejemplos/arriendo-uf.yaml --uf-hoy
+tipo: presupuesto
+numero: 118
+fecha: 2026-12-15
+moneda: UF
+valor_uf: 39727.42        # o «auto» para consultarla
+fecha_uf: 2026-12-15
+validez_dias: 30
+
+emisor:
+  nombre: Bodegas del Norte SpA
+  rut: 33.333.333-3  # RUT de ejemplo
+  comuna: Antofagasta
+
+cliente:
+  nombre: Comercial Pacífico Ltda.
+  rut: 44.444.444-4
+
+items:
+  - descripcion: Arriendo bodega 120 m² (mensual)
+    cantidad: 1
+    precio: 18,5
+  - descripcion: Gastos comunes (mensual)
+    cantidad: 1
+    precio: 1,75
+    exento: true
+
+condiciones: Contrato mínimo de 12 meses. Garantía de un mes.
+
+estilo:
+  color: "#8B1E3F"

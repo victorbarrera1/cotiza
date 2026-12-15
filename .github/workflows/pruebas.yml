@@ -1,0 +1,31 @@
+name: pruebas
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+          - os: macos-latest
+            python: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Lint
+        run: uv run --python ${{ matrix.python }} --group dev ruff check src tests scripts
+      - name: Pruebas
+        run: uv run --python ${{ matrix.python }} --group dev pytest -q
+      - name: Genera los PDF de ejemplo
+        run: |
+          uv run --python ${{ matrix.python }} cotiza revisar ejemplos/cotizacion.yaml
+          uv run --python ${{ matrix.python }} cotiza pdf ejemplos/arriendo-uf.yaml -o salida/uf.pdf

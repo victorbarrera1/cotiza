@@ -1,0 +1,29 @@
+name: Reportar un error
+description: Algo no funciona como esperabas (cálculo, PDF, CLI).
+labels: ["error"]
+body:
+  - type: textarea
+    id: que-paso
+    attributes:
+      label: ¿Qué pasó?
+      description: Describe el error y qué esperabas que pasara.
+    validations:
+      required: true
+  - type: textarea
+    id: archivo
+    attributes:
+      label: Archivo YAML o JSON mínimo para reproducirlo
+      description: Quita datos reales de clientes (nombres, RUT, montos) antes de pegarlo.
+      render: yaml
+  - type: input
+    id: comando
+    attributes:
+      label: Comando que ejecutaste
+      placeholder: cotiza pdf cotizacion.yaml
+  - type: input
+    id: version
+    attributes:
+      label: Versión de cotiza y de Python
+      placeholder: cotiza 0.1.0, Python 3.12, macOS
+    validations:
+      required: true

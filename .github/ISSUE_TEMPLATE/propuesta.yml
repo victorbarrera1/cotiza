@@ -1,0 +1,23 @@
+name: Proponer una mejora
+description: Un campo nuevo, otro formato, una opción del PDF o del CLI.
+labels: ["mejora"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: ¿Qué problema resolvería?
+      description: Cuéntanos el caso real (por ejemplo, «mis clientes piden la cotización en dólares»).
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: ¿Cómo te imaginas que funcione?
+      description: Un ejemplo del YAML o del comando ayuda mucho.
+  - type: checkboxes
+    id: alcance
+    attributes:
+      label: Alcance
+      options:
+        - label: Entiendo que cotiza no emite documentos tributarios electrónicos (facturas ni boletas).
+          required: true
