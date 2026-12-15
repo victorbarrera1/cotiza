@@ -79,7 +79,7 @@ def _revisar(args: argparse.Namespace) -> int:
         filas.append(("Total en pesos", formatear_clp(t.total_clp)))
     ancho = max(len(v) for _, v in filas)
     for etiqueta, valor in filas:
-        print(f"  {etiqueta:<15}{valor:>{ancho}}")
+        print(f"  {etiqueta:<16}{valor:>{ancho}}")
     return 0
 
 
