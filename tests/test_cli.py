@@ -45,6 +45,7 @@ def test_uf_hoy(tmp_path, capsys, monkeypatch):
     monkeypatch.setattr(cli, "valor_uf", lambda f: (D("39727.42"), date(2026, 12, 15)))
     archivo = tmp_path / "u.yaml"
     main(["nueva", str(archivo), "--moneda", "uf"])
+    assert f"cotiza pdf {archivo} --uf-hoy" in capsys.readouterr().out
     assert main(["revisar", str(archivo)]) == 1
     assert "--uf-hoy" in capsys.readouterr().err
     assert main(["revisar", str(archivo), "--uf-hoy"]) == 0

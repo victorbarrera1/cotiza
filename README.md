@@ -143,7 +143,7 @@ También puedes armar la cotización sin archivo con `cotiza.modelo.Cotizacion`,
 
 ## UF del día
 
-Con `valor_uf: auto` o la opción `--uf-hoy`, `cotiza` consulta la UF de la fecha de la cotización en [mindicador.cl](https://mindicador.cl). Si tienes instalado [altiro](https://github.com/victorbarrera1/altiro), usa su cliente, que consulta primero la API oficial de la CMF.
+Con la opción `--uf-hoy`, `cotiza` consulta la UF de la fecha de la cotización en [mindicador.cl](https://mindicador.cl). Si el archivo dice `valor_uf: auto`, como el que crea `cotiza nueva --moneda uf`, esa opción es obligatoria. Si tienes instalado [altiro](https://github.com/victorbarrera1/altiro), usa su cliente, que consulta primero la API oficial de la CMF.
 
 ## Lo que cotiza no hace
 

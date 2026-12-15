@@ -21,3 +21,8 @@ def test_nota_de_cobro_vence_en_30_dias():
 
 def test_plantilla_en_uf():
     assert "valor_uf: auto" in plantilla(moneda="UF")
+
+
+def test_plantilla_en_uf_indica_la_opcion_uf_hoy():
+    assert "cotiza pdf x.yaml --uf-hoy" in plantilla(moneda="UF", archivo="x.yaml")
+    assert "--uf-hoy" not in plantilla(moneda="CLP", archivo="x.yaml").splitlines()[1]

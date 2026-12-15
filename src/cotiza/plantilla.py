@@ -8,7 +8,7 @@ __all__ = ["plantilla"]
 
 _PLANTILLA = """\
 # {titulo} creada con cotiza. Edita los datos y genera el PDF con:
-#   cotiza pdf {archivo}
+#   cotiza pdf {archivo}{opcion_uf}
 # Montos: usa punto de miles y coma decimal, como en Chile (1.200.000 o 18,5).
 tipo: {tipo}          # cotizacion, presupuesto o nota_cobro
 numero: "{anio}-001"
@@ -85,4 +85,5 @@ def plantilla(tipo: str = "cotizacion", moneda: str = "CLP", archivo: str = "cot
         validez=validez,
         precio_1=precios[0],
         precio_2=precios[1],
+        opcion_uf=" --uf-hoy" if moneda == "UF" else "",
     )
