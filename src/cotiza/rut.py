@@ -14,7 +14,10 @@ class RutInvalido(ValueError):
 
 
 def limpiar(rut: str) -> str:
-    """Quita puntos, guion y espacios, y deja la K en mayúscula: ``'12.345.678-5'`` → ``'123456785'``."""
+    """Quita puntos, guion y espacios, y deja la K en mayúscula.
+
+    ``'12.345.678-5'`` → ``'123456785'``.
+    """
     return re.sub(r"[.\-\s]", "", str(rut)).upper()
 
 

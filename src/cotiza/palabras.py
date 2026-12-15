@@ -76,7 +76,10 @@ def numero_en_palabras(n: int, apocope: bool = False) -> str:
 
 
 def pesos_en_palabras(n: int) -> str:
-    """``1_000_000`` → ``'un millón de pesos'``; ``21`` → ``'veintiún pesos'``; ``1`` → ``'un peso'``."""
+    """Monto en pesos en palabras.
+
+    ``1_000_000`` → ``'un millón de pesos'``, ``21`` → ``'veintiún pesos'``, ``1`` → ``'un peso'``.
+    """
     if n == 1:
         return "un peso"
     texto = numero_en_palabras(n, apocope=True)
