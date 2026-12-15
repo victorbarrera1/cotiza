@@ -118,7 +118,8 @@ def test_punto_de_miles_en_yaml(tmp_path):
         "items:\n"
         "  - {descripcion: A, cantidad: 1.5, precio: 28.000}\n"
         "  - {descripcion: B, precio: 1.200.000}\n"
-        "  - {descripcion: C, precio: 18,5}\n",
+        "  - descripcion: C\n"
+        "    precio: 18,5\n",
         encoding="utf-8",
     )
     cot = cargar(archivo)
