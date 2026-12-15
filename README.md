@@ -98,7 +98,7 @@ notas: Incluye 3 meses de soporte.
 
 estilo:
   color: "#1F4E79"
-  logo: logo.png          # opcional, ruta relativa al archivo
+  # logo: logo.png        # opcional, ruta relativa al archivo
 ```
 
 | Campo | Qué es | Por defecto |
