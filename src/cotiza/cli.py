@@ -43,7 +43,8 @@ def _nueva(args: argparse.Namespace) -> int:
         return _error(f"{destino} ya existe; usa --forzar para reemplazarlo")
     texto = plantilla(args.tipo, args.moneda.upper(), archivo=destino.name)
     destino.write_text(texto, encoding="utf-8")
-    print(f"Listo: {destino}. Edítalo y luego ejecuta: cotiza pdf {destino}")
+    opcion_uf = " --uf-hoy" if args.moneda.upper() == "UF" else ""
+    print(f"Listo: {destino}. Edítalo y luego ejecuta: cotiza pdf {destino}{opcion_uf}")
     return 0
 
 
